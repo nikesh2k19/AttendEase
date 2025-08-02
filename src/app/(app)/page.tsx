@@ -1,3 +1,7 @@
+
+'use client';
+
+import * as React from 'react';
 import {
   Card,
   CardContent,
@@ -11,6 +15,12 @@ import { Users, BookOpen, Percent, Bell } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 export default function DashboardPage() {
+  const [selectedDate, setSelectedDate] = React.useState<Date | undefined>(undefined);
+
+  React.useEffect(() => {
+    setSelectedDate(new Date());
+  }, []);
+  
   const totalStudents = students.length;
   const totalSubjects = subjects.length;
   const totalAttendance = attendanceRecords.length;
@@ -81,11 +91,12 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="flex justify-center">
-            <Calendar
+            {selectedDate && <Calendar
               mode="single"
-              selected={new Date()}
+              selected={selectedDate}
+              onSelect={setSelectedDate}
               className="rounded-md border"
-            />
+            />}
           </CardContent>
         </Card>
 
