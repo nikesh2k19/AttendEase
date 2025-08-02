@@ -1,4 +1,3 @@
-import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -14,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { MoreHorizontal, PlusCircle } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
 import { subjects } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -24,6 +23,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+import { AddSubjectForm } from '@/components/add-subject-form';
 
 export default function SubjectsPage() {
   return (
@@ -40,9 +41,7 @@ export default function SubjectsPage() {
               A list of all subjects offered.
             </CardDescription>
           </div>
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" /> Add Subject
-          </Button>
+          <AddSubjectForm />
         </CardHeader>
         <CardContent>
           <Table>
