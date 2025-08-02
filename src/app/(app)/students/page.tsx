@@ -24,6 +24,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { AddStudentForm } from '@/components/add-student-form';
 
 export default function StudentsPage() {
   const getSubjectNames = (subjectIds: string[]) => {
@@ -44,9 +45,7 @@ export default function StudentsPage() {
               A list of all students in the system.
             </CardDescription>
           </div>
-          <Button>
-            <PlusCircle className="mr-2 h-4 w-4" /> Add Student
-          </Button>
+          <AddStudentForm />
         </CardHeader>
         <CardContent>
           <Table>
