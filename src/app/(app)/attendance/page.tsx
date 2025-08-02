@@ -32,15 +32,39 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { markAttendanceAction } from '@/actions/mark-attendance';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AttendancePage() {
   const [date, setDate] = React.useState<Date | undefined>(new Date());
   const [selectedSubject, setSelectedSubject] = React.useState<string | undefined>(subjects[0]?.id);
+  const [selectedTime, setSelectedTime] = React.useState<string>('10:00');
+  const { toast } = useToast();
 
   const studentsForSubject = React.useMemo(() => {
     if (!selectedSubject) return [];
     return allStudents.filter(student => student.subjects.includes(selectedSubject));
   }, [selectedSubject]);
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const studentIds = studentsForSubject.map((s) => s.id);
+    const result = await markAttendanceAction(studentIds, formData);
+
+    if (result.success) {
+      toast({
+        title: 'Success!',
+        description: result.message,
+      });
+    } else if (result.error) {
+       toast({
+        title: 'Error!',
+        description: result.error,
+        variant: 'destructive',
+      });
+    }
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -49,6 +73,7 @@ export default function AttendancePage() {
         <p className="text-muted-foreground">Select a date and subject to mark attendance.</p>
       </div>
       <Card>
+        <form onSubmit={handleSubmit}>
         <CardHeader>
           <div className="flex flex-col md:flex-row gap-4">
             <div className="grid gap-2 flex-1">
@@ -75,10 +100,11 @@ export default function AttendancePage() {
                     />
                     </PopoverContent>
                 </Popover>
+                <input type="hidden" name="date" value={date?.toISOString()} />
             </div>
             <div className="grid gap-2 flex-1">
                 <Label>Subject</Label>
-                <Select value={selectedSubject} onValueChange={setSelectedSubject}>
+                <Select name="subjectId" value={selectedSubject} onValueChange={setSelectedSubject}>
                     <SelectTrigger>
                         <SelectValue placeholder="Select a subject" />
                     </SelectTrigger>
@@ -91,7 +117,7 @@ export default function AttendancePage() {
             </div>
              <div className="grid gap-2 flex-1">
                 <Label>Time</Label>
-                <Select defaultValue="10:00">
+                <Select name="time" value={selectedTime} onValueChange={setSelectedTime}>
                     <SelectTrigger>
                         <SelectValue />
                     </SelectTrigger>
@@ -124,7 +150,7 @@ export default function AttendancePage() {
                     <TableCell className="text-right">
                         <div className="flex items-center justify-end gap-2">
                             <Label htmlFor={`attendance-${student.id}`} className="text-muted-foreground">Absent</Label>
-                            <Switch id={`attendance-${student.id}`} defaultChecked />
+                            <Switch name={`attendance-${student.id}`} id={`attendance-${student.id}`} defaultChecked />
                             <Label htmlFor={`attendance-${student.id}`}>Present</Label>
                         </div>
                     </TableCell>
@@ -133,7 +159,7 @@ export default function AttendancePage() {
               </TableBody>
             </Table>
             <div className="flex justify-end mt-6">
-                <Button>Submit Attendance</Button>
+                <Button type="submit">Submit Attendance</Button>
             </div>
             </>
           ) : (
@@ -142,6 +168,7 @@ export default function AttendancePage() {
             </div>
           )}
         </CardContent>
+        </form>
       </Card>
     </div>
   );
