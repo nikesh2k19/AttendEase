@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { PlusCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -45,7 +46,7 @@ const initialState = {
 
 export function AddStudentForm() {
   const [open, setOpen] = React.useState(false);
-  const [state, formAction] = useFormState(addStudentAction, initialState);
+  const [state, formAction] = useActionState(addStudentAction, initialState);
   const { toast } = useToast();
   const formRef = React.useRef<HTMLFormElement>(null);
 
